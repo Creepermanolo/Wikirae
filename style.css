@@ -1,3 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Copse&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Beau+Rivage&display=swap');
 *,
 *::before,
 *::after {
@@ -7,14 +14,9 @@ img {
     overflow-clip-margin: content-box;
     overflow: clip;
 }
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
-
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
-
-@import url('https://fonts.googleapis.com/css2?family=Copse&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
 
 body{
-    @import url('https://fonts.googleapis.com/css2?family=Beau+Rivage&display=swap');
+    
     --hesrianvermillon: hsl(9, 71%, 45%);
     --berianicbrown: hsl(37, 67%, 25%);
     --mercianyellow: hsl(46, 75%, 47%);
@@ -58,7 +60,7 @@ body{
     text-align: justify;
     margin: 0;
     font-size: 18px;
-    font-family: "EB Garamond", serif;
+    font-family: "Cormorant Garamond", serif;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
@@ -115,9 +117,7 @@ html{
     justify-content: space-between;
 
 }
-button{
-    font-family: "EB Garamond", serif;
-}
+
 h1, h2, h3, h4, h5, h6{
     margin-top: 0%;
     font-family: "EB Garamond", serif;
@@ -320,6 +320,9 @@ form{
     width: 25vw;
 
 }
+.index1 form{
+    width: 100%;
+}
 
 #search {
     display: block;
@@ -405,14 +408,16 @@ form{
 .indexp{
     font-size: 4.4vw;
 
-    font-weight: bold;
     text-align: center;
     width: 50vw;
     margin-bottom: 0;
     display: inline;
     margin-top: 0;
 }
-
+input{
+    font-family: "EB Garamond", serif;
+    font-style: italic;
+}
 .footer{
     border: #ccc solid 1px;
     padding-left: 25%;
