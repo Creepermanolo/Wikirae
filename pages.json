@@ -1,5 +1,9 @@
 [
     {
+        "nom": "Aesthian I",
+        "fichier": "Aesthian_I.html"
+    },
+    {
         "nom": "Aesthian II",
         "fichier": "Aesthian_II.html"
     },
@@ -18,6 +22,10 @@
     {
         "nom": "Erakhale",
         "fichier": "Erakhal.html"
+    },
+    {
+        "nom": "Ère de la colère",
+        "fichier": "Aetas_irae.html"
     },
     {
         "nom": "Grand Nord Antique",
@@ -40,8 +48,16 @@
         "fichier": "Emperor_of_light.html"
     },
     {
+        "nom": "Lordwulf",
+        "fichier": "Lordwuld.html"
+    },
+    {
         "nom": "Mède",
         "fichier": "Media.html"
+    },
+    {
+        "nom": "Medianus",
+        "fichier": "Medianus.html"
     },
     {
         "nom": "Méeran",
@@ -84,6 +100,10 @@
         "fichier": "Kingdom_saringia.html"
     },
     {
+        "nom": "Royaume de Sègre",
+        "fichier": "Sigisdom.html"
+    },
+    {
         "nom": "Royaume de Wel",
         "fichier": "Kingdom_wel.html"
     },
@@ -101,11 +121,15 @@
     },
     {
         "nom": "Sans titre",
+        "fichier": "dra1917-1159.html"
+    },
+    {
+        "nom": "Sans titre",
         "fichier": "README.html"
     },
     {
-        "nom": "Sègre",
-        "fichier": "Sigisdom.html"
+        "nom": "Sans titre",
+        "fichier": "Waere.html"
     },
     {
         "nom": "Test",

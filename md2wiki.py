@@ -121,7 +121,10 @@ def cell(row):
     return inline(row["value"])
 
 
-def render_infobox(lines, title, head_class):
+BLOCK_REF = re.compile(r"^@@BLOCK(\d+)@@$")
+
+
+def render_infobox(lines, title, head_class, nested=None):
     """Encadré :
     ( ... )         -> contenu de <div class="inftit"> (### = h3, texte = p)
     ![](url)        -> <img>   (avant le premier "## ")
@@ -129,6 +132,44 @@ def render_infobox(lines, title, head_class):
     ## Titre + lignes « Clé | valeur » -> <h2> + <table> (texte sans | => <p>)
     """
     ind = " " * 12
+    nested = nested or {}
+
+    def nested_html(m):
+        """HTML d'un bloc ::: nav imbriqué, à l'endroit où il a été écrit."""
+        name, blines = nested[int(m.group(1))]
+        return render_nav(blines) if name in ("nav", "hor_tab") else ""
+
+    def render_section_lines(slines):
+        """Éléments d'une section, en intercalant les blocs imbriqués."""
+        res, chunk = [], []
+
+        def flush():
+            for kind, data in parse_items(chunk):
+                if kind == "p":
+                    res.append(f"            <p>{'<br>'.join(inline(x) for x in data)}</p>")
+                    continue
+                rows = "\n".join(
+                    "                <tr>\n"
+                    f"                    <th>{inline(r['key'])}</th>\n"
+                    f"                    <td>{cell(r)}</td>\n"
+                    "                </tr>"
+                    for r in data
+                )
+                res.append(f"            <table>\n{rows}\n            </table>")
+            chunk.clear()
+
+        for l in slines:
+            m = BLOCK_REF.match(l.strip())
+            if m:
+                flush()
+                h = nested_html(m)
+                if h:
+                    res.append(h)
+            else:
+                chunk.append(l)
+        flush()
+        return res
+
     sections = []
     intro = []  # éléments avant le premier "## " : ("html", str) ou ("p", [lignes])
     gap = False
@@ -167,6 +208,11 @@ def render_infobox(lines, title, head_class):
         elif IMG_LINE.match(l):
             intro.append(("html", img_tag(IMG_LINE.match(l), ind)))
             gap = False
+        elif BLOCK_REF.match(l.strip()):
+            h = nested_html(BLOCK_REF.match(l.strip()))
+            if h:
+                intro.append(("html", h))
+            gap = False
         elif l.strip():
             if intro and intro[-1][0] == "p" and not gap:
                 intro[-1][1].append(l.strip())
@@ -191,18 +237,7 @@ def render_infobox(lines, title, head_class):
     ]
     for sec in sections:
         parts.append(f"            <h2>{inline(sec['title'])}</h2>")
-        for kind, data in parse_items(sec["lines"]):
-            if kind == "p":
-                parts.append(f"            <p>{'<br>'.join(inline(x) for x in data)}</p>")
-                continue
-            rows = "\n".join(
-                "                <tr>\n"
-                f"                    <th>{inline(r['key'])}</th>\n"
-                f"                    <td>{cell(r)}</td>\n"
-                "                </tr>"
-                for r in data
-            )
-            parts.append(f"            <table>\n{rows}\n            </table>")
+        parts.extend(render_section_lines(sec["lines"]))
     return "\n".join(parts)
 
 
@@ -267,7 +302,40 @@ def render_nav(lines):
 # ---------- corps Markdown ----------
 
 
-def render_body(lines, per_line=False):
+def build_sections(out):
+    """Regroupe les éléments en sections repliables.
+
+    Un titre de niveau N ouvre une section qui dure jusqu'au prochain titre
+    de niveau <= N (même niveau ou supérieur). Les titres de niveau plus
+    profond s'imbriquent à l'intérieur.
+    """
+    res = []
+    stack = []  # niveaux des sections ouvertes
+
+    def close_to(level):
+        while stack and stack[-1] >= level:
+            stack.pop()
+            res.append("        </div></section>")
+
+    for item in out:
+        if isinstance(item, tuple):
+            _, n, text = item
+            close_to(n)
+            stack.append(n)
+            res.append(
+                f'        <section class="collapsible" data-level="{n}">\n'
+                f'        <h{n} class="collapsible-title">'
+                f'<button type="button" class="toggle" aria-expanded="true" '
+                f'title="Replier / déplier">-</button>{text}</h{n}>\n'
+                f'        <div class="collapsible-body">'
+            )
+        else:
+            res.append(item)
+    close_to(0)
+    return res
+
+
+def render_body(lines, per_line=False, collapsible=False):
     out = []
     para = []
     lst = None  # {"type": "ul"|"ol", "items": []}
@@ -300,10 +368,13 @@ def render_body(lines, per_line=False):
     for line in lines:
         if not line.strip():
             flush_all()
-        elif (m := re.match(r"^(#{2,6})\s+(.*)$", line)):
+        elif (m := re.match(r"^(#{1,6})\s+(.*)$" if collapsible else r"^(#{2,6})\s+(.*)$", line)):
             flush_all()
             n = len(m.group(1))
-            out.append(f"        <h{n}>{inline(m.group(2))}</h{n}>")
+            if collapsible:
+                out.append(("h", n, inline(m.group(2))))
+            else:
+                out.append(f"        <h{n}>{inline(m.group(2))}</h{n}>")
         elif (m := re.match(r"^q\[([^\]]*)\]\((.*)\)\s*$", line)):
             # q[classe](citation | traduction | auteur)
             flush_all()
@@ -352,10 +423,21 @@ def render_body(lines, per_line=False):
             if per_line:
                 flush_para()  # une ligne = un élément
     flush_all()
+    if collapsible:
+        out = build_sections(out)
     return "\n".join(out)
 
 
 # ---------- page complète ----------
+
+COLLAPSE_JS_NAME = "collapse.js"
+
+# Contenu du fichier collapse.js (écrit à côté des pages HTML générées).
+# Il injecte lui-même son CSS : une seule balise <script src> dans chaque page.
+
+
+
+
 
 
 def convert(src):
@@ -366,17 +448,28 @@ def convert(src):
     # ex. un bloc nav dans un bloc infobox ; ":::" seul ferme le dernier ouvert)
     body_lines = []
     blocks = []  # (type, lignes)
+    nested = {}  # blocs imbriqués : index -> (type, lignes)
     stack = []
     for line in body.split("\n"):
         opening = re.match(r"^:::\s*(\w+)\s*$", line, A)
         if opening:
             stack.append((opening.group(1), []))
         elif stack and re.match(r"^:::\s*$", line):
-            blocks.append(stack.pop())
+            closed = stack.pop()
+            if stack:  # bloc imbriqué : garde sa place dans le parent
+                nested[len(nested)] = closed
+                stack[-1][1].append(f"@@BLOCK{len(nested) - 1}@@")
+            else:
+                blocks.append(closed)
         else:
             (stack[-1][1] if stack else body_lines).append(line)
     while stack:  # blocs non fermés
-        blocks.append(stack.pop())
+        closed = stack.pop()
+        if stack:
+            nested[len(nested)] = closed
+            stack[-1][1].append(f"@@BLOCK{len(nested) - 1}@@")
+        else:
+            blocks.append(closed)
 
     title = meta.get("title") or meta.get("titre") or "Sans titre"
     lang = meta.get("lang", "fr")
@@ -387,7 +480,7 @@ def convert(src):
 
     # Encadré latéral (le bloc inftit est toujours généré, titre = title)
     boxes = [b for b in blocks if b[0] == "infobox"] or [("infobox", [])]
-    info = [render_infobox(b[1], title, head_class) for b in boxes]
+    info = [render_infobox(b[1], title, head_class, nested) for b in boxes]
     info += [render_nav(b[1]) for b in blocks if b[0] in ("nav", "hor_tab")]
     info_html = "\n".join(x for x in info if x)
 
@@ -411,7 +504,8 @@ def convert(src):
 
 
 <body>
-
+    <div class="pattern-overlay-s"></div>
+    <div class="pattern-overlay"></div>
 
     <div class="head">
         <h1>{inline(title)}</h1>
@@ -439,9 +533,10 @@ def convert(src):
         <div class="info">
 {info_html}
         </div>
-{render_body(body_lines)}
+{render_body(body_lines, collapsible=True)}
         <p class="footerp">{esc(footer)}</p>
     </div>
+    <script src="{esc(meta.get('collapse-js', COLLAPSE_JS_NAME))}"></script>
 </body>
 
 
@@ -470,6 +565,7 @@ def main():
             dest = dossier_sortie / (meta.get("output") or f.with_suffix(".html").name)
             dest.write_text(html, encoding="utf-8", newline="\n")
             print("✔", dest)
+
     else:
         html, meta = convert(entree.read_text(encoding="utf-8"))
         # priorité : argument > "output" du front matter > nom du .md
@@ -480,6 +576,7 @@ def main():
         else:
             dest = entree.with_suffix(".html")
         dest.write_text(html, encoding="utf-8", newline="\n")
+
         print("✔", dest)
 
 
