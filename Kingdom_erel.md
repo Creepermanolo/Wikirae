@@ -17,38 +17,38 @@ Devises: (Voir citations)
 Fête Nationale:
 
 ## Administration
-Forme:
-  - Monarchie (-1595 : -1515)
-  - Démocratie (-1515 : -1162)
-Capitale: Cerva
-Langue: Nordo-Médien
-Monnaie: Graphe
+Forme |
+ - Monarchie (-1595 : -1515)
+ - Démocratie (-1515 : -1162)
+Capitale | Cerva
+Langue | Nordo-Médien
+Monnaie | Graphe
 
 ## Souverains
-1595 - 1591: Cassius Erelianus I
-1591 - 1568: Cassius Erelianus II
-1568 - 1535: Publius Erelianus
-1528 - 1515: Maximus Erelianus
+1595 - 1591 | Cassius Erelianus I
+1591 - 1568 | Cassius Erelianus II
+1568 - 1535 | Publius Erelianus
+1528 - 1515 | Maximus Erelianus
 
 ## Censeur Premier
-1515 - 1492: Maximus Erelianus
-1411 - 1371: Cassius Tellia
-1236 - 1224: Publius Erelianus
-1170 - 1162: Iunus Erelianus
+1515 - 1492 | Maximus Erelianus
+1411 - 1371 | Cassius Tellia
+1236 - 1224 | Publius Erelianus
+1170 - 1162 | Iunus Erelianus
 
 ## Chronologie
--1595: Création du Royaume
--1587: Syndoxisation
--1524: Révocation de la synodoxisation
--1515: Indépendance du Royaume
--1512: Instauration de la démocratie
--1492: Abdication de Maximus
--1485: Mort de Maximus
--1411: Règne de Cassius III
--1394: Cassius Tellia devient Empereur
--1169: Révolte d'Hiver
--1166: Début de la guerre civile
--1162: Écrasement par Orius Dorius Cornia III
+-1595 |  Création du Royaume
+-1587 |  Syndoxisation
+-1524 |  Révocation de la synodoxisation
+-1515 |  Indépendance du Royaume
+-1512 |  Instauration de la démocratie
+-1492 |  Abdication de Maximus
+-1485 |  Mort de Maximus
+-1411 |  Règne de Cassius III
+-1394 |  Cassius Tellia devient Empereur
+-1169 |  Révolte d'Hiver
+-1166 |  Début de la guerre civile
+-1162 |  Écrasement par Orius Dorius Cornia III
 :::
 
 ::: nav

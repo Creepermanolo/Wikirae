@@ -18,7 +18,8 @@
 
 
 <body>
-
+    <div class="pattern-overlay-s"></div>
+    <div class="pattern-overlay"></div>
 
     <div class="head">
         <h1>Test</h1>
@@ -87,7 +88,9 @@
                 authorquote
             </div>
         </div>
-        <h2>h2 hors de infobox</h2>
+        <section class="collapsible" data-level="2">
+        <h2 class="collapsible-title"><button type="button" class="toggle" aria-expanded="true" title="Replier / déplier">-</button>h2 hors de infobox</h2>
+        <div class="collapsible-body">
         <p>paragraphe de test, avec du <em>texte en italique</em>, du <strong>gras</strong> et un <code>code</code>.<br>Cette ligne continue le même paragraphe.</p>
         <p>Liste à puces :</p>
         <ul>
@@ -103,8 +106,10 @@
         </ol>
         <img src="https://i.pinimg.com/736x/71/98/47/719847ff99afdb7e93175b332e9be787.jpg" alt="Illustration de test">
         <hr>
+        </div></section>
         <p class="footerp">© 2026 Aetas Irae. Tous droits réservés.</p>
     </div>
+    <script src="collapse.js"></script>
 </body>
 
 
