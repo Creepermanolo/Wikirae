@@ -11,17 +11,24 @@ heading-class: media gold
 Naissance | 22e Gel 153
 Décès | 44 Printemps 196
 
-## Empereur
+## Régent Impérial de Mède
 11 Automne 184 : 44 Printemps 196
-(38 ans)
+(12 ans)
 
 
 ::: nav
-### prédécesseur | Aesthian I
-
-### succésseur | Aesthian III
+### prédécesseur | Virtuanus
+### succésseur | Camillianus
 
 :::
+
+## Général
+8 Dégel 181 : 11 Automne 184
+(3 ans)
+
+## Légat
+c. 176 : 8 Dégel 181
+(5 ans)
 
 :::
 

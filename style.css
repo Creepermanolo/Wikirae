@@ -84,9 +84,9 @@ body {
   inset: 0;             /* couvre toute la hauteur du body */
   z-index: 10000;
   pointer-events: none;
-  background: url("page.png") repeat;
+  background: url("pagescreen.png") repeat;
   background-size: 100cqw 146cqw;
-  opacity: 0.25;
+  opacity: 0.5;
   mix-blend-mode: screen;
 }
 
@@ -419,7 +419,7 @@ form {
     background-color: white;
     font-size: 18px;
     box-sizing: border-box;
-    outline: none;
+    outline: none; 
 
 
 }
@@ -507,6 +507,8 @@ form {
     display: inline;
     margin-top: 0;
     line-height: 42px;
+    font-size: 42px;
+    margin-top: -1cqw;
     
 
 }

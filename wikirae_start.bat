@@ -1,10 +1,17 @@
 @echo off
+cd /d "%~dp0"
 
-set "SITE_DIR=%~dp0"
+echo Creation des pages...
+python md2wiki.py .
+if errorlevel 1 (
+    echo.
+    echo Erreur : md2wiki.py a echoue.
+    pause
+    exit /b 1
+)
 
 echo Generation de pages.json...
-node "%SITE_DIR%generate-pages.js"
-
+node generate-pages.js
 if errorlevel 1 (
     echo.
     echo Erreur : generate-pages.js n'a pas pu s'executer.
@@ -13,10 +20,9 @@ if errorlevel 1 (
 )
 
 echo.
-echo Demarrage du serveur local...
 echo Ouvrez http://localhost:8000
+echo (Ctrl+C pour arreter le serveur)
 echo.
 
-python -m http.server 8000 --directory "%SITE_DIR%"
-
+python -m http.server 8000
 pause

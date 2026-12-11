@@ -15,7 +15,8 @@
 </head>
 
 <body>
-
+    <div class="pattern-overlay-s"></div>
+    <div class="pattern-overlay"></div>
     <div class="head" style="flex-direction:column; align-items:center">
         <p class="headind">
 
@@ -38,7 +39,7 @@
                 </div>
             </form>
 
-            <script src="pages.js"></script>
+    
             <script src="recherche.js"></script>
         </div>
     </div>
@@ -130,21 +131,6 @@
     </div>
 
 </body>
-<script>const spans = document.querySelectorAll(".responsive_span");
-    const container = document.querySelector("#container");
-    const stretch = (items, container) => {
-        const containerWidth = container.offsetWidth;
-        for (let item of items) {
-            const currentLength = item.innerText.length;
-            const currentCharWidth = item.offsetWidth / currentLength;
-            const spaceForChar = containerWidth / currentLength;
-            const charWidth =
-                spaceForChar -
-                currentCharWidth +
-                (spaceForChar - currentCharWidth) / currentLength;
-            item.style.letterSpacing = charWidth + "px";
-        }
-    };
-    stretch(spans, container);</script>
+
 
 </html>

@@ -1,5 +1,5 @@
 async function chargerPages() {
-    const response = await fetch("pages.json");
+    const response = await fetch("pages.json?v=" + Date.now())
 
     if (!response.ok) {
         throw new Error("Impossible de charger pages.json");
